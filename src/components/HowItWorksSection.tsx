@@ -116,8 +116,8 @@ const HowItWorksSection = () => {
     calendar: (
       <div className="p-6">
         <div className="grid grid-cols-7 gap-2 mb-4">
-          {["M", "T", "W", "T", "F", "S", "S"].map((day) => (
-            <div key={day} className="text-center text-xs text-muted-foreground">{day}</div>
+          {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
+            <div key={index} className="text-center text-xs text-muted-foreground">{day}</div>
           ))}
         </div>
         <div className="grid grid-cols-7 gap-2">
