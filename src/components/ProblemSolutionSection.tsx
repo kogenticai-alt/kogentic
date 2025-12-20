@@ -88,7 +88,7 @@ const ProblemSolutionSection = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-6">
                 <Sparkles className="w-5 h-5 text-primary" />
-                <span className="font-semibold text-foreground">The SalesAI Way</span>
+                <span className="font-semibold text-foreground">The Kogentic Way</span>
               </div>
               {solutions.map((solution, index) => (
                 <div

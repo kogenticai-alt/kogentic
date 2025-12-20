@@ -3,7 +3,7 @@ import { Star, Quote } from "lucide-react";
 const TestimonialsSection = () => {
   const testimonials = [
     {
-      quote: "SalesAI completely transformed how we do outbound. We went from 5 meetings a week to 25—with the same team size.",
+      quote: "Kogentic completely transformed how we do outbound. We went from 5 meetings a week to 25—with the same team size.",
       author: "Sarah Chen",
       role: "VP of Sales",
       company: "TechCorp",
@@ -15,7 +15,7 @@ const TestimonialsSection = () => {
       company: "GrowthCo",
     },
     {
-      quote: "We replaced 4 different tools with SalesAI. Simpler stack, better results, and our reps finally have time to actually sell.",
+      quote: "We replaced 4 different tools with Kogentic. Simpler stack, better results, and our reps finally have time to actually sell.",
       author: "Lisa Wang",
       role: "Sales Operations",
       company: "ScaleUp Inc",
@@ -39,7 +39,7 @@ const TestimonialsSection = () => {
               Trusted by Modern <span className="gradient-text">Sales Teams</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              See what sales leaders are saying about SalesAI
+              See what sales leaders are saying about Kogentic
             </p>
           </div>
 
