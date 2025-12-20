@@ -153,106 +153,43 @@ const SalesSignalsPreview = () => (
   </div>
 );
 
+const EmailSequencePreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    <div className="flex items-center justify-between mb-1">
+      <span className="text-[10px] font-medium text-foreground">Welcome Sequence</span>
+      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-green-500/10 text-green-600 border border-green-500/20">Active</span>
+    </div>
+    {[
+      { icon: Send, title: "Welcome Email", wait: "Immediately" },
+      { icon: Clock, title: "Follow-up", wait: "2 days" },
+      { icon: Mail, title: "Value Prop", wait: "5 days" },
+    ].map((step, i) => (
+      <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-background border border-border/50">
+        <div className="w-6 h-6 rounded bg-primary/10 flex items-center justify-center">
+          <step.icon className="w-3 h-3 text-primary" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] font-medium text-foreground">{step.title}</p>
+          <p className="text-[10px] text-muted-foreground">{step.wait}</p>
+        </div>
+      </div>
+    ))}
+    <div className="flex items-center justify-center gap-2 pt-1">
+      <Plus className="w-3 h-3 text-primary" />
+      <span className="text-[10px] text-primary">Add Step</span>
+    </div>
+  </div>
+);
+
 const featurePreviews = [
   LeadDiscoveryPreview,
   PersonalizedOutreachPreview,
   SmartFollowUpPreview,
   InboxAutomationPreview,
   SalesSignalsPreview,
+  EmailSequencePreview,
 ];
 
-const EmailSequencePreview = () => (
-  <div className="bg-card rounded-xl border border-border/50 p-4 shadow-lg">
-    <div className="flex items-center justify-between mb-4">
-      <span className="font-semibold text-foreground text-sm">Welcome Sequence</span>
-      <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">Active</span>
-    </div>
-    
-    <div className="space-y-3">
-      {[
-        { icon: Send, title: "Welcome Email", wait: "Immediately" },
-        { icon: Clock, title: "Follow-up", wait: "2 days" },
-        { icon: Mail, title: "Value Proposition", wait: "5 days" },
-        { icon: Zap, title: "Final Outreach", wait: "7 days" },
-      ].map((step, i) => (
-        <div key={i} className="relative">
-          {i > 0 && (
-            <div className="absolute -top-3 left-5 w-px h-3 bg-border" />
-          )}
-          <div className="flex items-center gap-3 p-3 rounded-lg border border-border/50 bg-background hover:border-primary/30 transition-colors">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-              <step.icon className="w-4 h-4 text-primary" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-foreground">{step.title}</p>
-              <p className="text-xs text-muted-foreground">Wait: {step.wait}</p>
-            </div>
-          </div>
-        </div>
-      ))}
-      
-      <button className="w-full py-2.5 rounded-lg border-2 border-dashed border-border hover:border-primary/50 text-muted-foreground hover:text-primary text-sm transition-colors flex items-center justify-center gap-2">
-        <Plus className="w-4 h-4" />
-        Add Step
-      </button>
-    </div>
-  </div>
-);
-
-const EmailSequenceInfo = () => (
-  <div className="space-y-4">
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
-      <Mail className="w-4 h-4 text-primary" />
-      <span className="text-sm font-medium text-primary">Email Sequencing</span>
-    </div>
-    
-    <h3 className="font-display text-2xl font-bold text-foreground">
-      Drag-and-drop automation
-    </h3>
-    
-    <p className="text-muted-foreground text-sm leading-relaxed">
-      Build sophisticated multi-step workflows without code. Smart triggers respond to opens, clicks, and replies—personalizing every journey automatically.
-    </p>
-    
-    <div className="bg-primary/5 rounded-xl p-4 border border-primary/10">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-          <Sparkles className="w-4 h-4 text-primary" />
-        </div>
-        <span className="font-semibold text-foreground text-sm">AI Sequence Insights</span>
-      </div>
-      <ul className="space-y-2 text-sm text-muted-foreground">
-        <li className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-          Welcome sequence has 67% open rate
-        </li>
-        <li className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-          Best send time: Tuesday 10 AM
-        </li>
-        <li className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-          Suggested: Add delay before step 3
-        </li>
-      </ul>
-    </div>
-    
-    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-      <span className="flex items-center gap-1">
-        <ArrowRight className="w-4 h-4 text-primary" />
-        Smart triggers
-      </span>
-      <span className="flex items-center gap-1">
-        <ArrowRight className="w-4 h-4 text-primary" />
-        A/B testing
-      </span>
-      <span className="flex items-center gap-1">
-        <ArrowRight className="w-4 h-4 text-primary" />
-        Multi-step workflows
-      </span>
-    </div>
-  </div>
-);
 
 const FeaturesSection = () => {
   const features = [
@@ -291,6 +228,13 @@ const FeaturesSection = () => {
       highlights: ["Buying signals", "Intent monitoring", "Predictive scoring"],
       color: "primary",
     },
+    {
+      icon: Target,
+      title: "Email Sequencing",
+      description: "Build sophisticated multi-step workflows without code. Smart triggers respond to opens, clicks, and replies automatically.",
+      highlights: ["Drag-and-drop builder", "Smart triggers", "A/B testing"],
+      color: "accent",
+    },
   ];
 
   return (
@@ -316,13 +260,6 @@ const FeaturesSection = () => {
             </p>
           </div>
 
-          {/* Email Sequencing Feature - Full Width */}
-          <div className="mb-12 glass-card p-8 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300">
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <EmailSequencePreview />
-              <EmailSequenceInfo />
-            </div>
-          </div>
 
           {/* Features Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
