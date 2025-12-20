@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, CheckCircle } from "lucide-react";
+import { ArrowRight, Play, CheckCircle, LayoutDashboard, Users, Send, Inbox, BookOpen, Bot } from "lucide-react";
 
 const HeroSection = () => {
   const highlights = [
@@ -88,15 +88,23 @@ const HeroSection = () => {
                 <div className="grid grid-cols-12 gap-6">
                   {/* Sidebar */}
                   <div className="col-span-3 space-y-4">
-                    <div className="bg-muted/30 rounded-lg p-4 space-y-3">
-                      {["Dashboard", "Leads", "Outreach", "Inbox", "Calendar", "Analytics"].map((item, i) => (
+                    <div className="bg-muted/30 rounded-lg p-4 space-y-2">
+                      {[
+                        { name: "Dashboard", icon: LayoutDashboard },
+                        { name: "Leads", icon: Users },
+                        { name: "Outreach", icon: Send },
+                        { name: "Inbox", icon: Inbox },
+                        { name: "Customer Wiki", icon: BookOpen },
+                        { name: "Ask Kogentic", icon: Bot },
+                      ].map((item, i) => (
                         <div
-                          key={item}
-                          className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                          key={item.name}
+                          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                             i === 0 ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
                           }`}
                         >
-                          {item}
+                          <item.icon className="w-4 h-4" />
+                          {item.name}
                         </div>
                       ))}
                     </div>
