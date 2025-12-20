@@ -10,9 +10,156 @@ import {
   Clock,
   Sparkles,
   ArrowRight,
-  Plus
+  Plus,
+  Users,
+  Building2,
+  Globe,
+  CheckCircle2,
+  Linkedin,
+  TrendingUp,
+  Calendar,
+  Tag,
+  Bell,
+  Activity
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+// UI Preview Components for each feature
+const LeadDiscoveryPreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    {[
+      { icon: Building2, name: "Acme Corp", role: "VP Sales", score: 92 },
+      { icon: Globe, name: "TechStart Inc", role: "CEO", score: 87 },
+      { icon: Users, name: "Growth Labs", role: "Head of BD", score: 84 },
+    ].map((lead, i) => (
+      <div key={i} className="flex items-center gap-3 p-2 rounded-lg bg-background border border-border/50">
+        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+          <lead.icon className="w-4 h-4 text-primary" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-xs font-medium text-foreground truncate">{lead.name}</p>
+          <p className="text-[10px] text-muted-foreground">{lead.role}</p>
+        </div>
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+          <span className="text-[10px] font-medium text-foreground">{lead.score}</span>
+        </div>
+      </div>
+    ))}
+    <div className="flex items-center justify-center gap-2 pt-1">
+      <CheckCircle2 className="w-3 h-3 text-green-500" />
+      <span className="text-[10px] text-muted-foreground">12 new leads today</span>
+    </div>
+  </div>
+);
+
+const PersonalizedOutreachPreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    <div className="flex gap-2 mb-2">
+      <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] border border-primary/20">Email</span>
+      <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] border border-accent/20">LinkedIn</span>
+    </div>
+    <div className="p-2 rounded-lg bg-background border border-border/50">
+      <div className="flex items-center gap-2 mb-2">
+        <Mail className="w-3 h-3 text-primary" />
+        <span className="text-[10px] font-medium text-foreground">AI-Generated Email</span>
+      </div>
+      <p className="text-[10px] text-muted-foreground leading-relaxed">
+        Hi Sarah, I noticed your recent post about scaling sales ops at TechCorp...
+      </p>
+    </div>
+    <div className="p-2 rounded-lg bg-background border border-border/50">
+      <div className="flex items-center gap-2 mb-2">
+        <Linkedin className="w-3 h-3 text-accent" />
+        <span className="text-[10px] font-medium text-foreground">LinkedIn Message</span>
+      </div>
+      <p className="text-[10px] text-muted-foreground leading-relaxed">
+        Congrats on the Series B! Would love to chat about...
+      </p>
+    </div>
+  </div>
+);
+
+const SmartFollowUpPreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    <div className="flex items-center justify-between mb-1">
+      <span className="text-[10px] font-medium text-foreground">Follow-up Queue</span>
+      <span className="text-[10px] text-muted-foreground">3 pending</span>
+    </div>
+    {[
+      { name: "John D.", action: "Opened email 2x", time: "Follow up in 2h", status: "hot" },
+      { name: "Lisa M.", action: "Clicked link", time: "Ready now", status: "warm" },
+      { name: "Mike R.", action: "No response", time: "Day 5", status: "cold" },
+    ].map((item, i) => (
+      <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-background border border-border/50">
+        <div className={`w-2 h-2 rounded-full ${
+          item.status === 'hot' ? 'bg-red-500' : item.status === 'warm' ? 'bg-yellow-500' : 'bg-muted-foreground'
+        }`} />
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] font-medium text-foreground">{item.name}</p>
+          <p className="text-[10px] text-muted-foreground">{item.action}</p>
+        </div>
+        <span className="text-[10px] text-primary">{item.time}</span>
+      </div>
+    ))}
+  </div>
+);
+
+const InboxAutomationPreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    <div className="flex items-center gap-2 mb-1">
+      <Tag className="w-3 h-3 text-primary" />
+      <span className="text-[10px] font-medium text-foreground">Smart Inbox</span>
+    </div>
+    {[
+      { label: "Interested", color: "bg-green-500", count: 5 },
+      { label: "Meeting Request", color: "bg-primary", count: 3 },
+      { label: "Follow Up", color: "bg-yellow-500", count: 8 },
+    ].map((item, i) => (
+      <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-background border border-border/50">
+        <div className={`w-2 h-2 rounded-full ${item.color}`} />
+        <span className="text-[10px] text-foreground flex-1">{item.label}</span>
+        <span className="text-[10px] font-medium text-muted-foreground">{item.count}</span>
+      </div>
+    ))}
+    <div className="flex items-center gap-2 p-2 rounded-lg bg-primary/5 border border-primary/20">
+      <Calendar className="w-3 h-3 text-primary" />
+      <span className="text-[10px] text-primary">2 meetings auto-booked</span>
+    </div>
+  </div>
+);
+
+const SalesSignalsPreview = () => (
+  <div className="bg-muted/30 rounded-lg p-3 space-y-2">
+    <div className="flex items-center justify-between mb-1">
+      <span className="text-[10px] font-medium text-foreground">Live Signals</span>
+      <Activity className="w-3 h-3 text-green-500 animate-pulse" />
+    </div>
+    {[
+      { icon: Bell, signal: "Acme Corp hiring 5 SDRs", type: "Buying Signal" },
+      { icon: TrendingUp, signal: "TechStart raised Series A", type: "Funding Alert" },
+      { icon: Globe, signal: "Growth Labs expanded to EU", type: "Expansion" },
+    ].map((item, i) => (
+      <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-background border border-border/50">
+        <div className="w-6 h-6 rounded bg-primary/10 flex items-center justify-center">
+          <item.icon className="w-3 h-3 text-primary" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] font-medium text-foreground truncate">{item.signal}</p>
+          <p className="text-[10px] text-muted-foreground">{item.type}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const featurePreviews = [
+  LeadDiscoveryPreview,
+  PersonalizedOutreachPreview,
+  SmartFollowUpPreview,
+  InboxAutomationPreview,
+  SalesSignalsPreview,
+];
 
 const EmailSequencePreview = () => (
   <div className="bg-card rounded-xl border border-border/50 p-4 shadow-lg">
@@ -213,14 +360,12 @@ const FeaturesSection = () => {
                     ))}
                   </div>
 
-                  {/* UI Preview Placeholder */}
+                  {/* UI Preview */}
                   <div className="mt-6 pt-6 border-t border-border/50">
-                    <div className="bg-muted/50 rounded-lg h-32 flex items-center justify-center">
-                      <div className="text-xs text-muted-foreground flex items-center gap-2">
-                        <Target className="w-4 h-4" />
-                        UI Preview
-                      </div>
-                    </div>
+                    {(() => {
+                      const PreviewComponent = featurePreviews[index];
+                      return PreviewComponent ? <PreviewComponent /> : null;
+                    })()}
                   </div>
                 </div>
               );
