@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, CheckCircle } from "lucide-react";
 
@@ -7,6 +8,22 @@ const HeroSection = () => {
     "14-day free trial",
     "Cancel anytime",
   ];
+
+  const rotatingWords = ["Sales.", "Marketing.", "Business.", "Growth."];
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 lg:pt-24 pb-12 overflow-hidden">
@@ -30,7 +47,19 @@ const HeroSection = () => {
 
           {/* Headline */}
           <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-6">
-            AI That Runs <span className="gradient-text-accent">Your Sales.</span>
+            AI That Runs{" "}
+            <span className="gradient-text-accent inline-block">
+              Your{" "}
+              <span 
+                className={`inline-block transition-all duration-300 ${
+                  isAnimating 
+                    ? "opacity-0 translate-y-4" 
+                    : "opacity-100 translate-y-0"
+                }`}
+              >
+                {rotatingWords[currentWordIndex]}
+              </span>
+            </span>
           </h1>
 
           {/* Subheadline */}
