@@ -10,6 +10,7 @@ import PricingSection from "@/components/PricingSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import ExperienceProductSection from "@/components/ExperienceProductSection";
 
 const Index = () => {
   useEffect(() => {
@@ -29,6 +30,7 @@ const Index = () => {
         <BenefitsSection />
         <PricingSection />
         <TestimonialsSection />
+        <ExperienceProductSection />
         <CTASection />
       </main>
       <Footer />
