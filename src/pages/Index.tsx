@@ -22,9 +22,9 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* SEO Meta Tags handled by document head in index.html */}
       <Navbar />
-      <LogoSection />
       <main>
         <HeroSection />
+        <LogoSection />
         <FeaturesSection />
         <AgenticChatbotSection />
         <ProblemSolutionSection />
