@@ -1,127 +1,105 @@
 import { useState } from "react";
-import { LayoutDashboard, Users, Send, Inbox, Calendar, BarChart3, ArrowRight, BookOpen, Bot } from "lucide-react";
+import { LayoutDashboard, Users, Send, Inbox, Calendar, BarChart3, ArrowRight, BookOpen, Bot, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const ExperienceProductSection = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
-
-  const tabs = [
-    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "leads", label: "Leads", icon: Users },
-    { id: "outreach", label: "Outreach", icon: Send },
-    { id: "inbox", label: "Inbox", icon: Inbox },
-    { id: "calendar", label: "Calendar", icon: Calendar },
-    { id: "analytics", label: "Analytics", icon: BarChart3 },
-  ];
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const sidebarItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "Leads", icon: Users },
-    { name: "Outreach", icon: Send },
-    { name: "Inbox", icon: Inbox },
-    { name: "Customer Wiki", icon: BookOpen },
-    { name: "Ask Kogentic", icon: Bot },
+    { id: "dashboard", name: "Dashboard", icon: LayoutDashboard },
+    { id: "leads", name: "Leads", icon: Users },
+    { id: "outreach", name: "Outreach", icon: Send },
+    { id: "inbox", name: "Inbox", icon: Inbox },
+    { id: "calendar", name: "Calendar", icon: Calendar },
+    { id: "analytics", name: "Analytics", icon: BarChart3 },
+    { id: "wiki", name: "Customer Wiki", icon: BookOpen },
+    { id: "ask", name: "Ask Kogentic", icon: Bot },
   ];
 
   const previews: Record<string, React.ReactNode> = {
     dashboard: (
-      <div className="p-6 min-h-[400px]">
-        <div className="grid grid-cols-12 gap-6">
-          {/* Sidebar */}
-          <div className="col-span-3 space-y-4">
-            <div className="bg-muted/30 rounded-lg p-4 space-y-2">
-              {sidebarItems.map((item, i) => (
-                <div
-                  key={item.name}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    i === 0 ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
-                  }`}
-                >
-                  <item.icon className="w-4 h-4" />
-                  {item.name}
-                </div>
-              ))}
-            </div>
-          </div>
-          
-          {/* Main Content */}
-          <div className="col-span-9 space-y-6">
-            {/* Stats */}
-            <div className="grid grid-cols-4 gap-4">
-              {[
-                { label: "New Leads", value: "247", change: "+18%" },
-                { label: "Outreach Sent", value: "1,842", change: "+24%" },
-                { label: "Replies", value: "312", change: "+32%" },
-                { label: "Meetings Booked", value: "48", change: "+45%" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-card rounded-xl p-4 border border-border/50">
-                  <p className="text-xs text-muted-foreground mb-1">{stat.label}</p>
-                  <div className="flex items-end gap-2">
-                    <span className="text-2xl font-bold text-foreground">{stat.value}</span>
-                    <span className="text-xs text-accent font-medium">{stat.change}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Activity Feed */}
-            <div className="bg-card rounded-xl p-4 border border-border/50">
-              <h3 className="text-sm font-semibold text-foreground mb-4">Recent AI Activity</h3>
-              <div className="space-y-3">
-                {[
-                  { action: "Sent personalized outreach", lead: "Sarah Chen @ TechCorp", time: "2m ago" },
-                  { action: "Booked meeting", lead: "Mike Ross @ StartupXYZ", time: "15m ago" },
-                  { action: "Follow-up scheduled", lead: "Lisa Wang @ Enterprise Co", time: "1h ago" },
-                ].map((activity, i) => (
-                  <div key={i} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0">
-                    <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-accent" />
-                      <div>
-                        <p className="text-sm text-foreground">{activity.action}</p>
-                        <p className="text-xs text-muted-foreground">{activity.lead}</p>
-                      </div>
-                    </div>
-                    <span className="text-xs text-muted-foreground">{activity.time}</span>
-                  </div>
-                ))}
+      <div className="space-y-6 animate-fade-in">
+        {/* Stats */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: "New Leads", value: "247", change: "+18%" },
+            { label: "Outreach Sent", value: "1,842", change: "+24%" },
+            { label: "Replies", value: "312", change: "+32%" },
+            { label: "Meetings Booked", value: "48", change: "+45%" },
+          ].map((stat) => (
+            <div key={stat.label} className="bg-card rounded-xl p-4 border border-border/50">
+              <p className="text-xs text-muted-foreground mb-1">{stat.label}</p>
+              <div className="flex items-end gap-2">
+                <span className="text-2xl font-bold text-foreground">{stat.value}</span>
+                <span className="text-xs text-accent font-medium">{stat.change}</span>
               </div>
             </div>
+          ))}
+        </div>
+        
+        {/* Activity Feed */}
+        <div className="bg-card rounded-xl p-4 border border-border/50">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Recent AI Activity</h3>
+          <div className="space-y-3">
+            {[
+              { action: "Sent personalized outreach", lead: "Sarah Chen @ TechCorp", time: "2m ago" },
+              { action: "Booked meeting", lead: "Mike Ross @ StartupXYZ", time: "15m ago" },
+              { action: "Follow-up scheduled", lead: "Lisa Wang @ Enterprise Co", time: "1h ago" },
+            ].map((activity, i) => (
+              <div key={i} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-accent" />
+                  <div>
+                    <p className="text-sm text-foreground">{activity.action}</p>
+                    <p className="text-xs text-muted-foreground">{activity.lead}</p>
+                  </div>
+                </div>
+                <span className="text-xs text-muted-foreground">{activity.time}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     ),
     leads: (
-      <div className="p-6 space-y-4">
+      <div className="space-y-4 animate-fade-in">
         <div className="flex gap-2 mb-4">
           <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">All Leads</div>
           <div className="bg-muted text-muted-foreground px-3 py-1 rounded-full text-xs font-medium">Qualified</div>
           <div className="bg-muted text-muted-foreground px-3 py-1 rounded-full text-xs font-medium">Engaged</div>
         </div>
-        {[1, 2, 3].map((i) => (
+        {[
+          { name: "Sarah Chen", company: "TechCorp", score: 92 },
+          { name: "Mike Johnson", company: "StartupXYZ", score: 87 },
+          { name: "Lisa Wang", company: "Enterprise Co", score: 84 },
+        ].map((lead, i) => (
           <div key={i} className="bg-muted/30 rounded-lg p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary/20" />
+              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-semibold">
+                {lead.name[0]}
+              </div>
               <div>
-                <div className="h-4 w-32 bg-muted rounded" />
-                <div className="h-3 w-24 bg-muted/50 rounded mt-1" />
+                <p className="text-sm font-medium text-foreground">{lead.name}</p>
+                <p className="text-xs text-muted-foreground">{lead.company}</p>
               </div>
             </div>
-            <div className="h-6 w-16 bg-primary/20 rounded" />
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-500" />
+              <span className="text-sm font-medium text-foreground">{lead.score}</span>
+            </div>
           </div>
         ))}
       </div>
     ),
     outreach: (
-      <div className="p-6 space-y-4">
+      <div className="space-y-4 animate-fade-in">
         <div className="bg-muted/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="text-sm font-medium text-foreground">Active Sequence</span>
           </div>
-          <div className="space-y-2">
-            <div className="h-3 w-full bg-muted rounded" />
-            <div className="h-3 w-3/4 bg-muted/50 rounded" />
-          </div>
+          <p className="text-sm text-muted-foreground">Welcome Series - 247 contacts enrolled</p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-muted/30 rounded-lg p-4">
@@ -130,60 +108,101 @@ const ExperienceProductSection = () => {
           </div>
           <div className="bg-muted/30 rounded-lg p-4">
             <p className="text-xs text-muted-foreground">Open Rate</p>
-            <p className="text-xl font-bold text-primary">68%</p>
+            <p className="text-xl font-bold text-accent">68%</p>
           </div>
         </div>
       </div>
     ),
     inbox: (
-      <div className="p-6 space-y-3">
+      <div className="space-y-3 animate-fade-in">
         {["Hot Lead Reply", "Meeting Confirmation", "Follow-up Needed"].map((item, i) => (
-          <div key={item} className={`bg-muted/30 rounded-lg p-4 border-l-4 ${i === 0 ? "border-primary" : "border-transparent"}`}>
+          <div key={item} className={`bg-muted/30 rounded-lg p-4 border-l-4 ${i === 0 ? "border-accent" : "border-transparent"}`}>
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-foreground">{item}</span>
               <span className="text-xs text-muted-foreground">{i + 2}m ago</span>
             </div>
-            <div className="h-3 w-full bg-muted/50 rounded" />
+            <p className="text-xs text-muted-foreground">Click to view full message details...</p>
           </div>
         ))}
       </div>
     ),
     calendar: (
-      <div className="p-6">
-        <div className="grid grid-cols-7 gap-2 mb-4">
+      <div className="animate-fade-in">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-sm font-semibold text-foreground">December 2024</h3>
+          <div className="flex gap-1">
+            <button className="p-1 rounded hover:bg-muted"><ChevronLeft className="w-4 h-4" /></button>
+            <button className="p-1 rounded hover:bg-muted"><ChevronRight className="w-4 h-4" /></button>
+          </div>
+        </div>
+        <div className="grid grid-cols-7 gap-2 mb-2">
           {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-            <div key={index} className="text-center text-xs text-muted-foreground">{day}</div>
+            <div key={index} className="text-center text-xs text-muted-foreground font-medium">{day}</div>
           ))}
         </div>
         <div className="grid grid-cols-7 gap-2">
           {Array.from({ length: 28 }).map((_, i) => (
             <div
               key={i}
-              className={`aspect-square rounded-lg flex items-center justify-center text-sm ${
-                [4, 8, 15, 22].includes(i) ? "bg-primary text-primary-foreground" : "bg-muted/30 text-muted-foreground"
+              className={`aspect-square rounded-lg flex items-center justify-center text-sm transition-colors cursor-pointer hover:bg-primary/20 ${
+                [4, 8, 15, 22].includes(i) ? "bg-accent text-accent-foreground font-medium" : "bg-muted/30 text-muted-foreground"
               }`}
             >
               {i + 1}
             </div>
           ))}
         </div>
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center gap-2 text-xs">
+            <div className="w-2 h-2 rounded-full bg-accent" />
+            <span className="text-muted-foreground">4 meetings scheduled this week</span>
+          </div>
+        </div>
       </div>
     ),
     analytics: (
-      <div className="p-6 space-y-4">
+      <div className="space-y-4 animate-fade-in">
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-muted/30 rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-2">Conversion Funnel</p>
             <div className="space-y-2">
-              <div className="h-4 w-full bg-primary/40 rounded" />
-              <div className="h-4 w-3/4 bg-primary/60 rounded" />
-              <div className="h-4 w-1/2 bg-primary rounded" />
+              <div className="h-4 w-full bg-accent/40 rounded" />
+              <div className="h-4 w-3/4 bg-accent/60 rounded" />
+              <div className="h-4 w-1/2 bg-accent rounded" />
             </div>
           </div>
           <div className="bg-muted/30 rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-2">Pipeline Value</p>
             <p className="text-2xl font-bold text-foreground">$2.4M</p>
-            <p className="text-xs text-primary">+18% this month</p>
+            <p className="text-xs text-accent">+18% this month</p>
+          </div>
+        </div>
+      </div>
+    ),
+    wiki: (
+      <div className="space-y-4 animate-fade-in">
+        <div className="bg-muted/30 rounded-lg p-4">
+          <h3 className="text-sm font-semibold text-foreground mb-3">Customer Knowledge Base</h3>
+          <div className="space-y-2">
+            {["Sales Playbooks", "Product Documentation", "Competitor Analysis"].map((item) => (
+              <div key={item} className="flex items-center gap-2 p-2 rounded hover:bg-muted/50 cursor-pointer">
+                <BookOpen className="w-4 h-4 text-primary" />
+                <span className="text-sm text-foreground">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ),
+    ask: (
+      <div className="space-y-4 animate-fade-in">
+        <div className="bg-muted/30 rounded-lg p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Bot className="w-5 h-5 text-accent" />
+            <span className="text-sm font-medium text-foreground">Ask Kogentic AI</span>
+          </div>
+          <div className="bg-background rounded-lg p-3 border border-border/50">
+            <p className="text-sm text-muted-foreground">Try asking: "Who are my hottest leads this week?"</p>
           </div>
         </div>
       </div>
@@ -210,32 +229,62 @@ const ExperienceProductSection = () => {
 
           {/* Interactive Product Preview */}
           <div className="glass-card rounded-2xl overflow-hidden border border-secondary-foreground/20 shadow-2xl">
-            {/* Tab Navigation */}
-            <div className="bg-background/10 p-2 border-b border-secondary-foreground/10">
-              <div className="flex gap-1 overflow-x-auto">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
-                        activeTab === tab.id
-                          ? "bg-background text-foreground shadow-sm"
-                          : "text-secondary-foreground/70 hover:text-secondary-foreground hover:bg-background/50"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <div className="flex bg-background min-h-[400px]">
+              {/* Collapsible Sidebar */}
+              <div 
+                className={`border-r border-border/50 transition-all duration-300 ease-in-out flex flex-col ${
+                  isSidebarCollapsed ? "w-16" : "w-56"
+                }`}
+              >
+                {/* Sidebar Header */}
+                <div className="p-3 border-b border-border/50 flex items-center justify-between">
+                  {!isSidebarCollapsed && (
+                    <span className="text-sm font-semibold text-foreground">Navigation</span>
+                  )}
+                  <button
+                    onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+                    className="p-1.5 rounded-lg hover:bg-muted transition-colors ml-auto"
+                  >
+                    {isSidebarCollapsed ? (
+                      <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                    ) : (
+                      <ChevronLeft className="w-4 h-4 text-muted-foreground" />
+                    )}
+                  </button>
+                </div>
 
-            {/* Preview Content */}
-            <div className="bg-background min-h-[350px]">
-              {previews[activeTab]}
+                {/* Sidebar Items */}
+                <div className="flex-1 p-2 space-y-1">
+                  {sidebarItems.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveTab(item.id)}
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                          isActive 
+                            ? "bg-accent text-accent-foreground shadow-sm" 
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        } ${isSidebarCollapsed ? "justify-center" : ""}`}
+                        title={isSidebarCollapsed ? item.name : undefined}
+                      >
+                        <Icon className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${isActive ? "scale-110" : ""}`} />
+                        {!isSidebarCollapsed && (
+                          <span className="truncate">{item.name}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Main Content */}
+              <div className="flex-1 p-6 overflow-auto">
+                <div key={activeTab} className="transition-opacity duration-200">
+                  {previews[activeTab]}
+                </div>
+              </div>
             </div>
           </div>
 
