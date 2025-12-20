@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   useEffect(() => {
-    document.title = "SalesAI - Autonomous AI Sales Agent | Find Leads, Book Meetings";
+    document.title = "Kogentic - Autonomous AI Sales Agent | Find Leads, Book Meetings";
   }, []);
 
   return (
