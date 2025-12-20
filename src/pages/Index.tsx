@@ -27,10 +27,10 @@ const Index = () => {
         <AgenticChatbotSection />
         <ProblemSolutionSection />
         <HowItWorksSection />
+        <ExperienceProductSection />
         <BenefitsSection />
         <PricingSection />
         <TestimonialsSection />
-        <ExperienceProductSection />
         <CTASection />
       </main>
       <Footer />
