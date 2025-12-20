@@ -238,7 +238,7 @@ const FeaturesSection = () => {
   ];
 
   return (
-    <section id="features" className="py-24 relative overflow-hidden">
+    <section id="features" className="py-20 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.05),transparent_50%)]" />
       <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.05),transparent_50%)]" />
