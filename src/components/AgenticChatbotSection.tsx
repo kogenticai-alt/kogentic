@@ -1,5 +1,6 @@
 import { ArrowRight, MessageSquare, Zap, Target, Calendar, Users, AlertCircle, TrendingUp, Clock, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import kogenticLogo from "@/assets/kogentic-logo.png";
 
 const AgenticChatbotSection = () => {
   const capabilities = [
@@ -24,9 +25,14 @@ const AgenticChatbotSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-secondary/30 relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--primary)/0.05),transparent_60%)]" />
+    <section className="py-24 relative overflow-hidden">
+      {/* Background Elements - matching hero section */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.08),transparent_50%)]" />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-slow" />
+      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl animate-pulse-slow" />
+      
+      {/* Grid Pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.3)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.3)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
@@ -52,9 +58,11 @@ const AgenticChatbotSection = () => {
             {/* Left: Chat mockup */}
             <div className="glass-card p-6 rounded-2xl">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/50">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5 text-primary" />
-                </div>
+                <img 
+                  src={kogenticLogo} 
+                  alt="Kogentic" 
+                  className="w-10 h-10 rounded-full object-contain"
+                />
                 <div>
                   <p className="font-semibold text-foreground">Kogentic Agent</p>
                   <p className="text-xs text-muted-foreground">Always ready to act</p>
@@ -163,25 +171,6 @@ const AgenticChatbotSection = () => {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              {/* Why different */}
-              <div className="bg-primary/5 border border-primary/10 rounded-xl p-5">
-                <h3 className="text-lg font-semibold mb-3 text-foreground">Why It's Different</h3>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
-                    <span className="text-muted-foreground">Not just conversational — <span className="text-foreground font-medium">operational</span></span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
-                    <span className="text-muted-foreground">Not assistive — <span className="text-foreground font-medium">agentic</span></span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
-                    <span className="text-muted-foreground">Built to act, <span className="text-foreground font-medium">not advise</span></span>
-                  </li>
-                </ul>
               </div>
             </div>
           </div>
