@@ -97,8 +97,8 @@ export default {
           "50%": { transform: "translateY(-20px)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(199 89% 48% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(199 89% 48% / 0.5)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(26 100% 55% / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(26 100% 55% / 0.5)" },
         },
       },
       animation: {
