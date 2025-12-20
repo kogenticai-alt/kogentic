@@ -21,16 +21,16 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-medium text-primary">
+          <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20 mb-8">
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <span className="text-sm font-medium text-secondary">
               Autonomous AI Sales Agent
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-6">
-            <span className="gradient-text">AI That Runs Your Sales.</span>
+            AI That Runs <span className="gradient-text-accent">Your Sales.</span>
           </h1>
 
           {/* Subheadline */}
@@ -54,7 +54,7 @@ const HeroSection = () => {
           <div className="animate-fade-up-delay-3 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
             {highlights.map((item) => (
               <div key={item} className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-primary" />
+                <CheckCircle className="w-4 h-4 text-accent" />
                 <span>{item}</span>
               </div>
             ))}
@@ -116,7 +116,7 @@ const HeroSection = () => {
                           <p className="text-xs text-muted-foreground mb-1">{stat.label}</p>
                           <div className="flex items-end gap-2">
                             <span className="text-2xl font-bold text-foreground">{stat.value}</span>
-                            <span className="text-xs text-primary font-medium">{stat.change}</span>
+                            <span className="text-xs text-accent font-medium">{stat.change}</span>
                           </div>
                         </div>
                       ))}
@@ -133,7 +133,7 @@ const HeroSection = () => {
                         ].map((activity, i) => (
                           <div key={i} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0">
                             <div className="flex items-center gap-3">
-                              <div className="w-2 h-2 rounded-full bg-primary" />
+                              <div className="w-2 h-2 rounded-full bg-accent" />
                               <div>
                                 <p className="text-sm text-foreground">{activity.action}</p>
                                 <p className="text-xs text-muted-foreground">{activity.lead}</p>
