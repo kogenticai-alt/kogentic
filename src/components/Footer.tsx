@@ -1,4 +1,4 @@
-import { Zap } from "lucide-react";
+import kogenticLogo from "@/assets/kogentic-logo.png";
 
 const Footer = () => {
   const links = {
@@ -16,13 +16,12 @@ const Footer = () => {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
             {/* Brand */}
             <div className="col-span-2 md:col-span-1">
-              <a href="#" className="flex items-center gap-2 mb-4">
-                <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-primary-foreground" />
-                </div>
-                <span className="font-display font-bold text-xl text-secondary-foreground">
-                  SalesAI
-                </span>
+              <a href="#" className="flex items-center mb-4">
+                <img 
+                  src={kogenticLogo} 
+                  alt="Kogentic" 
+                  className="h-8 w-auto brightness-0 invert"
+                />
               </a>
               <p className="text-sm text-secondary-foreground/60 leading-relaxed">
                 Autonomous AI sales agents that find leads, run outreach, and book meetings.
@@ -54,7 +53,7 @@ const Footer = () => {
           {/* Bottom Bar */}
           <div className="pt-8 border-t border-secondary-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-secondary-foreground/50">
-              © {new Date().getFullYear()} SalesAI. All rights reserved.
+              © {new Date().getFullYear()} Kogentic. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               {["Twitter", "LinkedIn", "GitHub"].map((social) => (
