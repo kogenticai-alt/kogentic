@@ -21,35 +21,36 @@
     --popover: 0 0% 100%;
     --popover-foreground: 210 62% 11%;
 
-    --primary: 26 100% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 209 64% 16%;
+    --primary-foreground: 216 33% 97%;
 
-    --secondary: 209 64% 16%;
+    --secondary: 210 62% 11%;
     --secondary-foreground: 216 33% 97%;
 
     --muted: 216 25% 93%;
     --muted-foreground: 209 40% 40%;
 
-    --accent: 210 62% 11%;
-    --accent-foreground: 216 33% 97%;
+    --accent: 26 100% 55%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214 32% 88%;
     --input: 214 32% 88%;
-    --ring: 26 100% 55%;
+    --ring: 209 64% 16%;
 
     --radius: 0.75rem;
 
     /* Custom tokens - Kogentic palette */
-    --gradient-primary: linear-gradient(135deg, hsl(26 100% 55%) 0%, hsl(26 100% 45%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(209 64% 16%) 0%, hsl(210 62% 11%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(26 100% 55%) 0%, hsl(26 100% 48%) 100%);
     --gradient-hero: linear-gradient(180deg, hsl(216 33% 97%) 0%, hsl(216 40% 94%) 100%);
     --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.95) 0%, hsl(0 0% 100% / 0.8) 100%);
     --gradient-dark: linear-gradient(135deg, hsl(210 62% 11%) 0%, hsl(209 64% 16%) 100%);
-    --gradient-cta: linear-gradient(135deg, hsl(26 100% 55%) 0%, hsl(26 100% 48%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(209 64% 16%) 0%, hsl(210 62% 11%) 100%);
     
-    --shadow-glow: 0 0 60px hsl(26 100% 55% / 0.15);
+    --shadow-glow: 0 0 60px hsl(209 64% 16% / 0.2);
     --shadow-card: 0 4px 24px hsl(210 62% 11% / 0.06);
     --shadow-card-hover: 0 12px 40px hsl(210 62% 11% / 0.12);
     --shadow-button: 0 4px 14px hsl(26 100% 55% / 0.35);
@@ -133,6 +134,11 @@
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);
+  }
+
+  .gradient-text-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
   }
 
   .glass-card {
