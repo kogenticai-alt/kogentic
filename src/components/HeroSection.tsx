@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, CheckCircle } from "lucide-react";
-import heroDashboard from "@/assets/hero-dashboard.png";
 
 const HeroSection = () => {
   const highlights = [
@@ -68,13 +67,86 @@ const HeroSection = () => {
             {/* Glow Effect */}
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 rounded-2xl blur-2xl opacity-50" />
             
-            {/* Dashboard Image */}
-            <div className="relative rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
-              <img 
-                src={heroDashboard} 
-                alt="Kogentic AI Sales Automation Dashboard - Lead management, outreach analytics, and meeting calendar" 
-                className="w-full h-auto"
-              />
+            {/* Dashboard Preview */}
+            <div className="relative glass-card rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
+              {/* Browser Chrome */}
+              <div className="bg-muted/50 px-4 py-3 border-b border-border/50 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-destructive/60" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                  <div className="w-3 h-3 rounded-full bg-green-500/60" />
+                </div>
+                <div className="flex-1 mx-4">
+                  <div className="bg-background/50 rounded-lg px-4 py-1.5 text-xs text-muted-foreground max-w-md mx-auto">
+                    app.salesai.com/dashboard
+                  </div>
+                </div>
+              </div>
+              
+              {/* Dashboard Content */}
+              <div className="bg-background/95 p-6 min-h-[400px]">
+                <div className="grid grid-cols-12 gap-6">
+                  {/* Sidebar */}
+                  <div className="col-span-3 space-y-4">
+                    <div className="bg-muted/30 rounded-lg p-4 space-y-3">
+                      {["Dashboard", "Leads", "Outreach", "Inbox", "Calendar", "Analytics"].map((item, i) => (
+                        <div
+                          key={item}
+                          className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                            i === 0 ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Main Content */}
+                  <div className="col-span-9 space-y-6">
+                    {/* Stats */}
+                    <div className="grid grid-cols-4 gap-4">
+                      {[
+                        { label: "New Leads", value: "247", change: "+18%" },
+                        { label: "Outreach Sent", value: "1,842", change: "+24%" },
+                        { label: "Replies", value: "312", change: "+32%" },
+                        { label: "Meetings Booked", value: "48", change: "+45%" },
+                      ].map((stat) => (
+                        <div key={stat.label} className="bg-card rounded-xl p-4 border border-border/50">
+                          <p className="text-xs text-muted-foreground mb-1">{stat.label}</p>
+                          <div className="flex items-end gap-2">
+                            <span className="text-2xl font-bold text-foreground">{stat.value}</span>
+                            <span className="text-xs text-primary font-medium">{stat.change}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    {/* Activity Feed */}
+                    <div className="bg-card rounded-xl p-4 border border-border/50">
+                      <h3 className="text-sm font-semibold text-foreground mb-4">Recent AI Activity</h3>
+                      <div className="space-y-3">
+                        {[
+                          { action: "Sent personalized outreach", lead: "Sarah Chen @ TechCorp", time: "2m ago" },
+                          { action: "Booked meeting", lead: "Mike Ross @ StartupXYZ", time: "15m ago" },
+                          { action: "Follow-up scheduled", lead: "Lisa Wang @ Enterprise Co", time: "1h ago" },
+                        ].map((activity, i) => (
+                          <div key={i} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0">
+                            <div className="flex items-center gap-3">
+                              <div className="w-2 h-2 rounded-full bg-primary" />
+                              <div>
+                                <p className="text-sm text-foreground">{activity.action}</p>
+                                <p className="text-xs text-muted-foreground">{activity.lead}</p>
+                              </div>
+                            </div>
+                            <span className="text-xs text-muted-foreground">{activity.time}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
