@@ -52,15 +52,15 @@ const HowItWorksSection = () => {
                 return (
                   <div key={index} className="relative">
                     {/* Step Card */}
-                    <div className="bg-background/10 backdrop-blur-sm rounded-2xl p-8 border border-secondary-foreground/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 group">
+                    <div className="bg-card/10 backdrop-blur-sm rounded-2xl p-8 border border-secondary-foreground/10 hover:border-accent/30 transition-all duration-300 hover:-translate-y-2 group">
                       {/* Step Number */}
-                      <div className="text-6xl font-display font-bold text-primary/20 mb-4 group-hover:text-primary/40 transition-colors">
+                      <div className="text-6xl font-display font-bold text-accent/30 mb-4 group-hover:text-accent/50 transition-colors">
                         {step.number}
                       </div>
 
                       {/* Icon */}
-                      <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                        <Icon className="w-7 h-7 text-primary" />
+                      <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mb-6 group-hover:bg-accent/30 transition-colors">
+                        <Icon className="w-7 h-7 text-accent" />
                       </div>
 
                       {/* Content */}
