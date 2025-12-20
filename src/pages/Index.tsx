@@ -23,9 +23,9 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
+        <AgenticChatbotSection />
         <ProblemSolutionSection />
         <FeaturesSection />
-        <AgenticChatbotSection />
         <HowItWorksSection />
         <ProductPreviewSection />
         <BenefitsSection />
