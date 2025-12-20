@@ -30,17 +30,12 @@ const HeroSection = () => {
 
           {/* Headline */}
           <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-6">
-            Your AI Sales Teammate That{" "}
-            <span className="gradient-text">Finds Leads</span>,{" "}
-            <span className="gradient-text">Runs Outreach</span>, and{" "}
-            <span className="gradient-text">Books Meetings</span>
-            —Autonomously.
+            <span className="gradient-text">AI That Runs Your Sales.</span>
           </h1>
 
           {/* Subheadline */}
           <p className="animate-fade-up-delay-2 text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-            Replace manual prospecting, follow-ups, and inbox chaos with agentic AI 
-            that executes end-to-end sales workflows. More meetings, less busywork.
+            Find leads. Run outreach. Book meetings.
           </p>
 
           {/* CTAs */}
