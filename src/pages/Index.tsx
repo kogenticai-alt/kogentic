@@ -5,7 +5,6 @@ import ProblemSolutionSection from "@/components/ProblemSolutionSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import AgenticChatbotSection from "@/components/AgenticChatbotSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
-import ProductPreviewSection from "@/components/ProductPreviewSection";
 import BenefitsSection from "@/components/BenefitsSection";
 import PricingSection from "@/components/PricingSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -27,7 +26,6 @@ const Index = () => {
         <AgenticChatbotSection />
         <ProblemSolutionSection />
         <HowItWorksSection />
-        <ProductPreviewSection />
         <BenefitsSection />
         <PricingSection />
         <TestimonialsSection />
