@@ -40,7 +40,7 @@ const ProblemSolutionSection = () => {
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-20 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-muted/30" />
       

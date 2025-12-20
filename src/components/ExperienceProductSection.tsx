@@ -191,7 +191,7 @@ const ExperienceProductSection = () => {
   };
 
   return (
-    <section id="experience-product" className="py-24 relative overflow-hidden">
+    <section id="experience-product" className="py-20 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-secondary" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.08),transparent_60%)]" />

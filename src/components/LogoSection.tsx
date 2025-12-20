@@ -18,9 +18,9 @@ const logos = [
 
 const LogoSection = () => {
   return (
-    <section className="py-8 border-b border-border/30 bg-muted/30 overflow-hidden">
+    <section className="py-6 border-b border-border/30 bg-muted/30 overflow-hidden">
       <div className="container mx-auto px-4">
-        <p className="text-center text-sm text-muted-foreground mb-6">
+        <p className="text-center text-sm text-muted-foreground mb-4">
           Trusted by innovative companies
         </p>
       </div>
