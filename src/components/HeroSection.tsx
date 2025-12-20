@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, CheckCircle } from "lucide-react";
 
@@ -11,19 +11,42 @@ const HeroSection = () => {
 
   const rotatingWords = ["Sales.", "Marketing.", "Business.", "Growth."];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const typeSpeed = 100;
+  const deleteSpeed = 50;
+  const pauseDuration = 1500;
+
+  const tick = useCallback(() => {
+    const currentWord = rotatingWords[currentWordIndex];
+    
+    if (isDeleting) {
+      setDisplayText(currentWord.substring(0, displayText.length - 1));
+    } else {
+      setDisplayText(currentWord.substring(0, displayText.length + 1));
+    }
+  }, [currentWordIndex, displayText, isDeleting, rotatingWords]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
-        setIsAnimating(false);
-      }, 300);
-    }, 2500);
+    const currentWord = rotatingWords[currentWordIndex];
+    
+    let timeout: NodeJS.Timeout;
 
-    return () => clearInterval(interval);
-  }, []);
+    if (!isDeleting && displayText === currentWord) {
+      // Word fully typed, pause then start deleting
+      timeout = setTimeout(() => setIsDeleting(true), pauseDuration);
+    } else if (isDeleting && displayText === "") {
+      // Word fully deleted, move to next word
+      setIsDeleting(false);
+      setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
+    } else {
+      // Continue typing or deleting
+      timeout = setTimeout(tick, isDeleting ? deleteSpeed : typeSpeed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, currentWordIndex, tick, rotatingWords]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 lg:pt-24 pb-12 overflow-hidden">
@@ -48,16 +71,11 @@ const HeroSection = () => {
           {/* Headline */}
           <h1 className="animate-fade-up-delay-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-6">
             AI That Runs{" "}
-            <span className="gradient-text-accent inline-block">
+            <span className="gradient-text-accent">
               Your{" "}
-              <span 
-                className={`inline-block transition-all duration-300 ${
-                  isAnimating 
-                    ? "opacity-0 translate-y-4" 
-                    : "opacity-100 translate-y-0"
-                }`}
-              >
-                {rotatingWords[currentWordIndex]}
+              <span className="inline-block min-w-[200px] sm:min-w-[280px] md:min-w-[340px] text-left">
+                {displayText}
+                <span className="inline-block w-[3px] h-[0.9em] bg-primary ml-1 animate-pulse" />
               </span>
             </span>
           </h1>
