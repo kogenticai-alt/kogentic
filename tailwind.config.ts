@@ -100,6 +100,10 @@ export default {
           "0%, 100%": { boxShadow: "0 0 20px hsl(26 100% 55% / 0.3)" },
           "50%": { boxShadow: "0 0 40px hsl(26 100% 55% / 0.5)" },
         },
+        "marquee": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -110,6 +114,7 @@ export default {
         "slide-in-right": "slide-in-right 0.4s ease-out forwards",
         "float": "float 6s ease-in-out infinite",
         "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+        "marquee": "marquee 25s linear infinite",
       },
     },
   },
