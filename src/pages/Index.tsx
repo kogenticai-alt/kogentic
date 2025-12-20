@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
+import LogoSection from "@/components/LogoSection";
 import HeroSection from "@/components/HeroSection";
 import ProblemSolutionSection from "@/components/ProblemSolutionSection";
 import FeaturesSection from "@/components/FeaturesSection";
@@ -21,6 +22,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* SEO Meta Tags handled by document head in index.html */}
       <Navbar />
+      <LogoSection />
       <main>
         <HeroSection />
         <FeaturesSection />
