@@ -20,13 +20,13 @@ const CTASection = () => {
           </div>
 
           {/* Headline */}
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary-foreground mb-6">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6">
             Let AI Run Your{" "}
-            <span className="text-primary">Sales Engine</span>
+            <span className="text-accent">Sales Engine</span>
           </h2>
 
           {/* Subheadline */}
-          <p className="text-lg sm:text-xl text-secondary-foreground/70 max-w-2xl mx-auto mb-10">
+          <p className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto mb-10">
             Stop spending hours on manual prospecting. Start booking more meetings with autonomous AI sales agents.
           </p>
 
@@ -39,14 +39,14 @@ const CTASection = () => {
             <Button 
               variant="heroOutline" 
               size="xl" 
-              className="w-full sm:w-auto border-secondary-foreground/20 text-secondary-foreground hover:bg-secondary-foreground/10"
+              className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10"
             >
               Book a Demo
             </Button>
           </div>
 
           {/* Trust Note */}
-          <p className="mt-8 text-sm text-secondary-foreground/50">
+          <p className="mt-8 text-sm text-white/50">
             14-day free trial • No credit card required • Cancel anytime
           </p>
         </div>

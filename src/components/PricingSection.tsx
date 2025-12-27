@@ -83,7 +83,7 @@ const PricingSection = () => {
                 key={index}
                 className={`relative rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 ${
                   plan.popular
-                    ? "bg-secondary text-secondary-foreground border-2 border-primary shadow-2xl scale-105"
+                    ? "bg-primary border-2 border-accent shadow-2xl scale-105"
                     : "bg-card border border-border/50 hover:border-primary/30 hover:shadow-xl"
                 }`}
               >
@@ -98,18 +98,18 @@ const PricingSection = () => {
 
                 {/* Plan Header */}
                 <div className="mb-6">
-                  <h3 className={`font-display text-xl font-bold mb-2 ${plan.popular ? "text-secondary-foreground" : "text-foreground"}`}>
+                  <h3 className={`font-display text-xl font-bold mb-2 ${plan.popular ? "text-white" : "text-foreground"}`}>
                     {plan.name}
                   </h3>
                   <div className="flex items-baseline gap-1">
-                    <span className={`font-display text-4xl font-bold ${plan.popular ? "text-primary" : "text-foreground"}`}>
+                    <span className={`font-display text-4xl font-bold ${plan.popular ? "text-accent" : "text-foreground"}`}>
                       {plan.price}
                     </span>
-                    <span className={plan.popular ? "text-secondary-foreground/70" : "text-muted-foreground"}>
+                    <span className={plan.popular ? "text-white/70" : "text-muted-foreground"}>
                       {plan.period}
                     </span>
                   </div>
-                  <p className={`mt-2 text-sm ${plan.popular ? "text-secondary-foreground/80" : "text-muted-foreground"}`}>
+                  <p className={`mt-2 text-sm ${plan.popular ? "text-white/80" : "text-muted-foreground"}`}>
                     {plan.description}
                   </p>
                 </div>
@@ -118,8 +118,8 @@ const PricingSection = () => {
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
-                      <Check className={`w-5 h-5 mt-0.5 flex-shrink-0 ${plan.popular ? "text-primary" : "text-primary"}`} />
-                      <span className={`text-sm ${plan.popular ? "text-secondary-foreground/90" : "text-muted-foreground"}`}>
+                      <Check className={`w-5 h-5 mt-0.5 flex-shrink-0 ${plan.popular ? "text-accent" : "text-primary"}`} />
+                      <span className={`text-sm ${plan.popular ? "text-white/90" : "text-muted-foreground"}`}>
                         {feature}
                       </span>
                     </li>

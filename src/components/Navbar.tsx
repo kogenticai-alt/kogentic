@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import kogenticLogo from "@/assets/kogentic-logo.png";
@@ -40,11 +41,11 @@ const Navbar = () => {
 
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm">
-              Log In
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/auth">Log In</Link>
             </Button>
-            <Button variant="hero" size="default">
-              Start Free Trial
+            <Button variant="hero" size="default" asChild>
+              <Link to="/auth">Start Free Trial</Link>
             </Button>
           </div>
 
@@ -74,11 +75,11 @@ const Navbar = () => {
               </a>
             ))}
             <div className="flex flex-col gap-3 pt-4 border-t border-border">
-              <Button variant="ghost" className="w-full">
-                Log In
+              <Button variant="ghost" className="w-full" asChild>
+                <Link to="/auth" onClick={() => setIsOpen(false)}>Log In</Link>
               </Button>
-              <Button variant="hero" className="w-full">
-                Start Free Trial
+              <Button variant="hero" className="w-full" asChild>
+                <Link to="/auth" onClick={() => setIsOpen(false)}>Start Free Trial</Link>
               </Button>
             </div>
           </div>
