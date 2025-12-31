@@ -161,8 +161,8 @@ const AgenticChatbotSection = () => {
           {/* Main content grid */}
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Left: Interactive Chat */}
-            <div className="glass-card p-6 rounded-2xl">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/50">
+            <div className="glass-card p-6 rounded-2xl flex flex-col h-[520px]">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/50 flex-shrink-0">
                 <img 
                   src={kogenticLogo} 
                   alt="Kogentic" 
@@ -179,7 +179,7 @@ const AgenticChatbotSection = () => {
               </div>
 
               {/* Chat messages */}
-              <div className="space-y-4 mb-6 h-[280px] overflow-y-auto pr-2 scrollbar-thin">
+              <div className="space-y-4 mb-6 flex-1 min-h-0 overflow-y-auto pr-2 scrollbar-thin">
                 {messages.map((message, index) => (
                   <div key={index} className="animate-fade-in">
                     {message.type === "user" && (
@@ -247,7 +247,7 @@ const AgenticChatbotSection = () => {
               </div>
 
               {/* Input */}
-              <div className="flex items-center gap-2 bg-background/80 rounded-xl px-4 py-3 border border-border/50 focus-within:border-primary/50 transition-colors">
+              <div className="flex items-center gap-2 bg-background/80 rounded-xl px-4 py-3 border border-border/50 focus-within:border-primary/50 transition-colors flex-shrink-0">
                 <input 
                   ref={inputRef}
                   type="text" 
