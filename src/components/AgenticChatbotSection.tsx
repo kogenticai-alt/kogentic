@@ -159,7 +159,7 @@ const AgenticChatbotSection = () => {
           </div>
 
           {/* Main content grid */}
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="grid lg:grid-cols-2 gap-12 items-stretch">
             {/* Left: Interactive Chat */}
             <div className="glass-card p-6 rounded-2xl flex flex-col h-[520px]">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/50 flex-shrink-0">
