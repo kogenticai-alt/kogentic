@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LayoutDashboard, Users, Send, Inbox, Calendar, BarChart3, ArrowRight, BookOpen, Bot, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const ExperienceProductSection = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -255,27 +256,44 @@ const ExperienceProductSection = () => {
 
                 {/* Sidebar Items */}
                 <div className="flex-1 p-2 space-y-1">
-                  {sidebarItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = activeTab === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => setActiveTab(item.id)}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                          isActive 
-                            ? "bg-accent text-accent-foreground shadow-sm" 
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                        } ${isSidebarCollapsed ? "justify-center" : ""}`}
-                        title={isSidebarCollapsed ? item.name : undefined}
-                      >
-                        <Icon className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${isActive ? "scale-110" : ""}`} />
-                        {!isSidebarCollapsed && (
-                          <span className="truncate">{item.name}</span>
-                        )}
-                      </button>
-                    );
-                  })}
+                  <TooltipProvider delayDuration={0}>
+                    {sidebarItems.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeTab === item.id;
+                      
+                      const buttonContent = (
+                        <button
+                          key={item.id}
+                          onClick={() => setActiveTab(item.id)}
+                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                            isActive 
+                              ? "bg-accent text-accent-foreground shadow-sm" 
+                              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                          } ${isSidebarCollapsed ? "justify-center" : ""}`}
+                        >
+                          <Icon className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${isActive ? "scale-110" : ""}`} />
+                          {!isSidebarCollapsed && (
+                            <span className="truncate">{item.name}</span>
+                          )}
+                        </button>
+                      );
+                      
+                      if (isSidebarCollapsed) {
+                        return (
+                          <Tooltip key={item.id}>
+                            <TooltipTrigger asChild>
+                              {buttonContent}
+                            </TooltipTrigger>
+                            <TooltipContent side="right" sideOffset={8}>
+                              <p>{item.name}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        );
+                      }
+                      
+                      return buttonContent;
+                    })}
+                  </TooltipProvider>
                 </div>
               </div>
 
