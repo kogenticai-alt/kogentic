@@ -91,10 +91,10 @@ const HeroSection = () => {
               Start Free Trial
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="heroOutline" size="xl" className="w-full sm:w-auto group">
+            {/* <Button variant="heroOutline" size="xl" className="w-full sm:w-auto group">
               <Play className="w-5 h-5" />
               See How It Works
-            </Button>
+            </Button> */}
           </div>
 
           {/* Trust Signals */}

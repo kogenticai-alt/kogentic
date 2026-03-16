@@ -1,22 +1,19 @@
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import LogoSection from "@/components/LogoSection";
-import HeroSection from "@/components/HeroSection";
-import ProblemSolutionSection from "@/components/ProblemSolutionSection";
-import FeaturesSection from "@/components/FeaturesSection";
-import AgenticChatbotSection from "@/components/AgenticChatbotSection";
+import LogoSection from "@/components/homePage/LogoSection";
+import HeroSection from "@/components/homePage/HeroSection";
+import ProblemSolutionSection from "@/components/homePage/ProblemSolutionSection";
+import FeaturesSection from "@/components/homePage/FeaturesSection";
+import AgenticChatbotSection from "@/components/homePage/AgenticChatbotSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
-import BenefitsSection from "@/components/BenefitsSection";
+import BenefitsSection from "@/components/homePage/BenefitsSection";
 import PricingSection from "@/components/PricingSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-import ExperienceProductSection from "@/components/ExperienceProductSection";
+import ExperienceProductSection from "@/components/homePage/ExperienceProductSection";
 
 const Index = () => {
-  useEffect(() => {
-    document.title = "Kogentic - Autonomous AI Sales Agent | Find Leads, Book Meetings";
-  }, []);
 
   return (
     <div className="min-h-screen bg-background">
