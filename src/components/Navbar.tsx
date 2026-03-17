@@ -42,7 +42,7 @@ const Navbar = () => {
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-4">
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/auth">Log In</Link>
+              <a href="https://d1u3cta8kxx8dj.cloudfront.net/auth/login">Log In</a>
             </Button>
             <Button variant="hero" size="default" asChild>
               <Link to="/auth">Start Free Trial</Link>
@@ -76,7 +76,7 @@ const Navbar = () => {
             ))}
             <div className="flex flex-col gap-3 pt-4 border-t border-border">
               <Button variant="ghost" className="w-full" asChild>
-                <Link to="/auth" onClick={() => setIsOpen(false)}>Log In</Link>
+                <a href="https://d1u3cta8kxx8dj.cloudfront.net/auth/login" onClick={() => setIsOpen(false)}>Log In</a>
               </Button>
               <Button variant="hero" className="w-full" asChild>
                 <Link to="/auth" onClick={() => setIsOpen(false)}>Start Free Trial</Link>
