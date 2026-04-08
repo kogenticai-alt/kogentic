@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import kogenticLogo from "@/assets/kogentic-logo.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   const navLinks = [
     { name: "Features", href: "#features" },
@@ -18,26 +22,28 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center group">
-            <img 
-              src={kogenticLogo} 
-              alt="Kogentic" 
+          <Link to="/" className="flex items-center group">
+            <img
+              src={kogenticLogo}
+              alt="Kogentic"
               className="h-8 lg:h-10 w-auto transition-transform group-hover:scale-105"
             />
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors font-medium"
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
+          {isHomePage && (
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          )}
 
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-4">
@@ -64,7 +70,9 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden bg-background border-b border-border">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-            {navLinks.map((link) => (
+
+
+            {isHomePage && navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}

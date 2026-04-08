@@ -12,6 +12,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import ExperienceProductSection from "@/components/homePage/ExperienceProductSection";
+import ScrollToTop from "@/components/common/ScrollToTop";
 
 const Index = () => {
 
@@ -20,6 +21,7 @@ const Index = () => {
       {/* SEO Meta Tags handled by document head in index.html */}
       <Navbar />
       <main>
+        <ScrollToTop />
         <HeroSection />
         <LogoSection />
         <FeaturesSection />

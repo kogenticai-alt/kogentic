@@ -1,8 +1,8 @@
-import { 
-  Search, 
-  MessageSquare, 
-  RefreshCw, 
-  Mail, 
+import {
+  Search,
+  MessageSquare,
+  RefreshCw,
+  Mail,
   BarChart3,
   Zap,
   Target,
@@ -23,6 +23,12 @@ import {
   Activity
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "react-router-dom";
+import Meta from "../common/Meta";
+import metaConfig from "@/config/metaConfig";
+import ScrollToTop from "../common/ScrollToTop";
+import Navbar from "../Navbar";
+import Footer from "../Footer";
 
 // UI Preview Components for each feature
 const LeadDiscoveryPreview = () => (
@@ -92,9 +98,8 @@ const SmartFollowUpPreview = () => (
       { name: "Mike R.", action: "No response", time: "Day 5", status: "cold" },
     ].map((item, i) => (
       <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-background border border-border/50">
-        <div className={`w-2 h-2 rounded-full ${
-          item.status === 'hot' ? 'bg-red-500' : item.status === 'warm' ? 'bg-yellow-500' : 'bg-muted-foreground'
-        }`} />
+        <div className={`w-2 h-2 rounded-full ${item.status === 'hot' ? 'bg-red-500' : item.status === 'warm' ? 'bg-yellow-500' : 'bg-muted-foreground'
+          }`} />
         <div className="flex-1 min-w-0">
           <p className="text-[10px] font-medium text-foreground">{item.name}</p>
           <p className="text-[10px] text-muted-foreground">{item.action}</p>
@@ -192,6 +197,10 @@ const featurePreviews = [
 
 
 const FeaturesSection = () => {
+
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
   const features = [
     {
       icon: Search,
@@ -238,86 +247,109 @@ const FeaturesSection = () => {
   ];
 
   return (
-    <section id="features" className="py-20 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.05),transparent_50%)]" />
-      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.05),transparent_50%)]" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-              <Zap className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Powerful Features</span>
+    <>
+
+      {!isHomePage && (
+        <>
+          <Meta
+            title={metaConfig.features.title}
+            description={metaConfig.features.description}
+            keywords={metaConfig.features.keywords}
+          />
+
+          <ScrollToTop />
+          <Navbar />
+        </>
+      )}
+
+      <section id="features" className="py-20 relative overflow-hidden">
+        {/* Background Elements */}
+        <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.05),transparent_50%)]" />
+        <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--accent)/0.05),transparent_50%)]" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            {/* Section Header */}
+            <div className={`text-center mb-16 ${!isHomePage && "pt-20 lg:pt-24"}`}>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+                <Zap className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-primary">Powerful Features</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+                Everything You Need to{" "}
+                <span className="gradient-text">Scale Outbound</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                From lead discovery to booked meetings, our AI agents handle the entire sales workflow autonomously.
+              </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-              Everything You Need to{" "}
-              <span className="gradient-text">Scale Outbound</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              From lead discovery to booked meetings, our AI agents handle the entire sales workflow autonomously.
-            </p>
-          </div>
 
 
-          {/* Features Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={index}
-                  className={`group glass-card p-6 rounded-2xl border border-border/50 hover:border-${feature.color}/30 transition-all duration-300 hover:-translate-y-1 ${
-                    index === features.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
-                  }`}
-                >
-                  {/* Icon */}
-                  <div className={`w-12 h-12 rounded-xl bg-${feature.color}/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                    <Icon className={`w-6 h-6 text-${feature.color}`} />
+            {/* Features Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {features.map((feature, index) => {
+                const Icon = feature.icon;
+                return (
+                  <div
+                    key={index}
+                    className={`group glass-card p-6 rounded-2xl border border-border/50 hover:border-${feature.color}/30 transition-all duration-300 hover:-translate-y-1 ${index === features.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+                      }`}
+                  >
+                    {/* Icon */}
+                    <div className={`w-12 h-12 rounded-xl bg-${feature.color}/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                      <Icon className={`w-6 h-6 text-${feature.color}`} />
+                    </div>
+
+                    {/* Content */}
+                    <h3 className="font-display text-xl font-bold text-foreground mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+                      {feature.description}
+                    </p>
+
+                    {/* Highlights */}
+                    <div className="flex flex-wrap gap-2">
+                      {feature.highlights.map((highlight) => (
+                        <span
+                          key={highlight}
+                          className="text-xs px-3 py-1 rounded-full bg-muted text-muted-foreground"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* UI Preview */}
+                    <div className="mt-6 pt-6 border-t border-border/50">
+                      {(() => {
+                        const PreviewComponent = featurePreviews[index];
+                        return PreviewComponent ? <PreviewComponent /> : null;
+                      })()}
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  {/* Content */}
-                  <h3 className="font-display text-xl font-bold text-foreground mb-3">
-                    {feature.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                    {feature.description}
-                  </p>
-
-                  {/* Highlights */}
-                  <div className="flex flex-wrap gap-2">
-                    {feature.highlights.map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="text-xs px-3 py-1 rounded-full bg-muted text-muted-foreground"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* UI Preview */}
-                  <div className="mt-6 pt-6 border-t border-border/50">
-                    {(() => {
-                      const PreviewComponent = featurePreviews[index];
-                      return PreviewComponent ? <PreviewComponent /> : null;
-                    })()}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* CTA */}
-          <div className="text-center mt-12">
-            <Button variant="hero" size="lg">
-              Try It Free – No Credit Card Required
-            </Button>
+            {/* CTA */}
+            <div className="text-center mt-12">
+              <Button variant="hero" size="lg">
+                Try It Free – No Credit Card Required
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {!isHomePage && (
+        <>
+          <Footer />
+        </>
+      )}
+    </>
+
   );
 };
 

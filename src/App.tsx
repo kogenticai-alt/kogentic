@@ -9,6 +9,12 @@ import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import Meta from "./components/common/Meta";
 import metaConfig from "./config/metaConfig";
+import About from "./pages/About";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Security from "./pages/Security";
+import PricingSection from "./components/PricingSection";
+import FeaturesSection from "./components/homePage/FeaturesSection";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +37,48 @@ const App = () => (
               </>
             } />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/about" element={
+              <>
+                <Meta
+                  title={metaConfig.about.title}
+                  description={metaConfig.about.description}
+                  keywords={metaConfig.about.keywords}
+                />
+                <About />
+              </>
+            } />
+            <Route path="/privacy" element={
+              <>
+                <Meta
+                  title={metaConfig.privacy.title}
+                  description={metaConfig.privacy.description}
+                  keywords={metaConfig.privacy.keywords}
+                />
+                <Privacy />
+              </>
+            } />
+            <Route path="/terms" element={
+              <>
+                <Meta
+                  title={metaConfig.terms.title}
+                  description={metaConfig.terms.description}
+                  keywords={metaConfig.terms.keywords}
+                />
+                <Terms />
+              </>
+            } />
+            <Route path="/security" element={
+              <>
+                <Meta
+                  title={metaConfig.security.title}
+                  description={metaConfig.security.description}
+                  keywords={metaConfig.security.keywords}
+                />
+                <Security />
+              </>} />
+            <Route path="/pricing" element={<PricingSection />} />
+            <Route path="/features" element={<FeaturesSection />} />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
