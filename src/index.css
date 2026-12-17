@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @layer base {
   :root {
     /* Kogentic Brand Colors */
@@ -55,8 +53,8 @@
     --shadow-card-hover: 0 12px 40px hsl(210 62% 11% / 0.12);
     --shadow-button: 0 4px 14px hsl(26 100% 55% / 0.35);
 
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -195,6 +193,80 @@
   .animate-shimmer {
     animation: shimmer 2s linear infinite;
     background-size: 200% 100%;
+  }
+
+  .animate-teaser-aurora {
+    animation: teaser-aurora 14s ease-in-out infinite;
+  }
+
+  .animate-teaser-sheen {
+    animation: teaser-sheen 6s ease-in-out infinite;
+  }
+
+  .animate-teaser-orbit {
+    animation: teaser-orbit 24s linear infinite;
+  }
+
+  .animate-teaser-orbit-reverse {
+    animation: teaser-orbit 32s linear infinite reverse;
+  }
+
+  .animate-teaser-signal {
+    animation: teaser-signal 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes teaser-aurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes teaser-sheen {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes teaser-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes teaser-signal {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-teaser-aurora,
+  .animate-teaser-sheen,
+  .animate-teaser-orbit,
+  .animate-teaser-orbit-reverse,
+  .animate-teaser-signal {
+    animation: none !important;
   }
 }
 

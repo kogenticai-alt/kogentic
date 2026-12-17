@@ -1,4 +1,12 @@
 const metaConfig = {
+    teaser: {
+        title: "Kogentic — Coming Soon | The Future of GTM Is Agentic",
+        description:
+            "Meet AARYA, your AI agent and GTM advantage. Imagine an entire GTM engine that thinks, plans, and acts for you. Join the Kogentic waitlist for early access.",
+        keywords:
+            "Kogentic, AARYA, agentic GTM, GTM operating system, AI sales agent, pipeline automation, early access, waitlist",
+    },
+
     home: {
         title: "Kogentic - Autonomous AI Sales Agent | Find Leads, Book Meetings Automatically",
         description:
